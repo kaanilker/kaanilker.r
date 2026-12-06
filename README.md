@@ -1,34 +1,71 @@
-# Kişisel Website (Kaan İlker Nacar)
+# kaanilker.r
 
-Framework'süz statik site (TR/EN, GitHub Pages). Derleyici: `build.mjs` (marked + KaTeX). Backend yok.
+**Personal website of Kaan İlker Nacar**
 
-## Komutlar
-- `npm install`
-- `npm run dev`: derler, `http://localhost:4321/tr/` açar, dosya değişince yeniden derler
-- `npm run build`: `dist/` üretir
+A bilingual (Turkish and English) static website with essays, projects, research and achievements. It uses no front-end
+framework and has no backend. A small Node.js script builds Markdown files into static pages.
 
-## Yeni yazı yayımlamak
-`content/writing/yazi-adi.md` dosyasını ekle ve `git push` yap. Başka dosya düzenleme.
+Live site: <https://kaanilker.github.io/kaanilker.r/>
+
+## What the site has
+
+| Section | Source folder |
+|---|---|
+| Writing (essays, with math) | `content/writing/` |
+| Projects | `content/projects/` |
+| Research | `content/research/` |
+| Achievements (`award`, `certificate`, `event`) | `content/achievements/` |
+| Publications | `content/publications/` |
+
+Every entry is one Markdown file. Math is written as `$x^2$` or `$$...$$` and rendered with KaTeX.
+
+## Running it
+
+```sh
+npm install
+npm run dev     # builds, opens http://localhost:4321/tr/ and rebuilds on every change
+npm run build   # writes the site to dist/
+```
+
+## Adding a post
+
+Add `content/writing/post-name.md` and push. No other file needs editing.
 
 ```yaml
 ---
-title: "Başlık"        # zorunlu
-date: 2026-12-02       # zorunlu
-lang: tr               # tr | en (varsayılan tr)
-tags: [fizik]          # isteğe bağlı
-summary: "Kısa özet"   # isteğe bağlı
-draft: false           # true ise yayımlanmaz
+title: "Title"          # required
+date: 2026-12-02        # required
+lang: tr                # tr | en (default: tr)
+tags: [physics]         # optional
+summary: "Short summary" # optional
+draft: false            # true hides the post
 ---
 ```
-Matematik: `$x^2$`, `$$...$$` (KaTeX). Hatalı front matter derlemeyi dosya adıyla birlikte durdurur.
 
-## Diğer içerik
-`content/projects/`, `content/research/`, `content/achievements/` (`type: award | certificate | event`): her kayıt bir `.md` dosyası. `placeholder: true` olanlar "örnek içerik" etiketi taşır; kendi verinle değiştirince sil.
+A broken front matter stops the build and names the file. Entries marked `placeholder: true` show a "sample content"
+label, so delete the flag when you replace them with real data.
 
-## Yapı
-- `site/`: olduğu gibi kopyalanan dosyalar (`style.css`, `js/nn.js` sinir ağı, `js/figure.js` çizim, `js/app.js`)
-- `content/`: Markdown içerik
-- `build.mjs`: şablonlar ve derleme
+## Project structure
 
-## Yayın
-Repo adı `kaanilker.r` (proje sitesi): adres `https://kaanilker.github.io/kaanilker.r/`. Taban yol `build.mjs` içinde `BASE` (varsayılan `/kaanilker.r`); kök adreste (`kaanilker.github.io` reposu) yayınlamak için `SITE_BASE=` boş vererek derle. Settings → Pages → Source: GitHub Actions. `main`'e push edince `.github/workflows/deploy.yml` yayınlar.
+```
+build.mjs      templates and the build script (marked + KaTeX)
+content/       Markdown content
+site/          files copied as they are: style.css, js/nn.js, js/figure.js, js/app.js
+```
+
+## Deployment
+
+The repository is named `kaanilker.r`, so GitHub Pages serves it as a project site under `/kaanilker.r`. That base path
+is the `BASE` value in `build.mjs`. To publish from a root repository (`kaanilker.github.io`), build with `SITE_BASE=`
+set to an empty value.
+
+In Settings → Pages, set the source to GitHub Actions. Every push to `main` runs
+`.github/workflows/deploy.yml` and publishes the site.
+
+## Built with
+
+Node.js, [marked](https://marked.js.org/), [KaTeX](https://katex.org/), vanilla JavaScript and CSS, GitHub Actions.
+
+## License
+
+GPL-2.0. See [`LICENSE`](LICENSE).

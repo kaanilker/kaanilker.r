@@ -1,6 +1,7 @@
 # kaanilker.r
 
 **Personal website of Kaan İlker Nacar**
+Personal project · Live site: kaanilker.github.io/kaanilker.r
 
 A bilingual (Turkish and English) static website with essays, projects, research and achievements. It uses no front-end
 framework and has no backend. A small Node.js script builds Markdown files into static pages.
